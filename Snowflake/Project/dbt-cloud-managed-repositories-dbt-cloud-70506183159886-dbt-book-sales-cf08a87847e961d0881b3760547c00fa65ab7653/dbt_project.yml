@@ -1,0 +1,33 @@
+name: 'my_books_project'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_snowflake'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  my_books_project:
+    +materialized: view
+    +schema: default
+
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  my_books_project:
+    +schema: snapshots
