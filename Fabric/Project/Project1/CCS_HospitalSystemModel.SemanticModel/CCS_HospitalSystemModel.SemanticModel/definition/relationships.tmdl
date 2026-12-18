@@ -1,0 +1,16 @@
+relationship c73e718f-d04a-3983-fc23-043c67695957
+	fromColumn: Encounter.ORGANIZATION
+	toColumn: Organizations.Id
+
+relationship 136b1cd6-a986-0cea-0cf1-067cf36300ab
+	fromColumn: Encounter.PATIENT
+	toColumn: Patients.Id
+
+relationship e9cc75de-bd55-b745-e1e5-28013c9e073a
+	fromColumn: Encounter.PAYER
+	toColumn: Payers.Id
+
+relationship 7c4c55cd-867e-8aa2-fc39-4824fb9d292d
+	fromColumn: Procedures.ENCOUNTER
+	toColumn: Encounter.Id
+

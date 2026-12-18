@@ -1,0 +1,112 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "LakehouseTableSource"
+          },
+          "datasetSettings": {
+            "type": "LakehouseTable",
+            "typeProperties": {
+              "table": "NotebooksToRun"
+            },
+            "schema": [],
+            "linkedService": {
+              "name": "CCS_Silver",
+              "properties": {
+                "type": "Lakehouse",
+                "typeProperties": {
+                  "artifactId": "18d859a4-ada8-bb6e-4c90-6963cfa06ff5",
+                  "workspaceId": "00000000-0000-0000-0000-000000000000",
+                  "rootFolder": "Tables"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Tables ro Run",
+        "dependsOn": []
+      },
+      {
+        "type": "Filter",
+        "typeProperties": {
+          "items": {
+            "value": "@activity('Tables ro Run').output.value",
+            "type": "Expression"
+          },
+          "condition": {
+            "value": "@equals(int(item().Run_Priority),int(pipeline().parameters.Priority))",
+            "type": "Expression"
+          }
+        },
+        "name": "Filter for Priority",
+        "dependsOn": [
+          {
+            "activity": "Tables ro Run",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@activity('Filter for Priority').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": {
+                  "value": "@item().ItemGUID",
+                  "type": "Expression"
+                },
+                "workspaceId": "4e0a1be1-e8ea-4fc0-96dd-80c095c9af03"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Notebooks Run",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach Priority",
+        "dependsOn": [
+          {
+            "activity": "Filter for Priority",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "Priority": {
+        "type": "int",
+        "defaultValue": 1
+      }
+    }
+  }
+}

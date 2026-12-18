@@ -1,0 +1,83 @@
+table Organizations
+	lineageTag: 226f26e8-d1c5-4b76-960e-aadfb8e3f6d0
+	sourceLineageTag: [dbo].[Organizations]
+
+	column Id
+		dataType: string
+		lineageTag: c0121ad5-4d22-4292-bee0-6aa433c90d20
+		sourceLineageTag: Id
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAME
+		dataType: string
+		lineageTag: 5fe5cf50-6a93-4b98-bcd1-4272992d5ec6
+		sourceLineageTag: NAME
+		summarizeBy: none
+		sourceColumn: NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDRESS
+		dataType: string
+		lineageTag: 97ced2d1-7386-4759-a625-7a58aebd1c67
+		sourceLineageTag: ADDRESS
+		summarizeBy: none
+		sourceColumn: ADDRESS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CITY
+		dataType: string
+		lineageTag: 15898f92-1606-4b02-854d-8c9172c49706
+		sourceLineageTag: CITY
+		summarizeBy: none
+		sourceColumn: CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE
+		dataType: string
+		lineageTag: 17cc90b2-7000-4323-acb1-88dfca6e35f6
+		sourceLineageTag: STATE
+		summarizeBy: none
+		sourceColumn: STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP
+		dataType: string
+		lineageTag: 5bbe0002-dbe2-4c3b-879e-17ef1828f777
+		sourceLineageTag: ZIP
+		summarizeBy: none
+		sourceColumn: ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAT
+		dataType: string
+		lineageTag: 304fce33-ee6e-45e2-844d-55e9e5fd27be
+		sourceLineageTag: LAT
+		summarizeBy: none
+		sourceColumn: LAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LON
+		dataType: string
+		lineageTag: 44fc3dee-6714-49cf-adb0-d6e8de595393
+		sourceLineageTag: LON
+		summarizeBy: none
+		sourceColumn: LON
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Organizations = entity
+		mode: directLake
+		source
+			entityName: Organizations
+			schemaName: dbo
+			expressionSource: 'DirectLake - CCS_Gold'
+

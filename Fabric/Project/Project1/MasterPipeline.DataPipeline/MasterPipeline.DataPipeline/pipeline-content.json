@@ -1,0 +1,97 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@pipeline().parameters.PriorityList",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "6e0c7987-34f2-b4b4-4fda-079b79744646",
+                  "type": "PipelineReference"
+                },
+                "parameters": {
+                  "Priority": {
+                    "value": "@item()",
+                    "type": "Expression"
+                  }
+                },
+                "waitOnCompletion": true
+              },
+              "policy": {
+                "secureInput": false
+              },
+              "name": "Invoke Child Pipeline",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach Priority",
+        "dependsOn": []
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "4e0a1be1-e8ea-4fc0-96dd-80c095c9af03",
+          "datasetId": "5062d5c8-3017-438b-9eba-3a91f1f4ca30",
+          "commitMode": "Transactional",
+          "objects": [
+            {
+              "table": "Patients"
+            },
+            {
+              "table": "Organizations"
+            },
+            {
+              "table": "Procedures"
+            },
+            {
+              "table": "Encounter"
+            },
+            {
+              "table": "Payers"
+            }
+          ],
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "7011cfdd-8345-4827-bbe7-f920b3c6e874"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Semantic model refresh1",
+        "dependsOn": [
+          {
+            "activity": "ForEach Priority",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "PriorityList": {
+        "type": "array",
+        "defaultValue": [
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

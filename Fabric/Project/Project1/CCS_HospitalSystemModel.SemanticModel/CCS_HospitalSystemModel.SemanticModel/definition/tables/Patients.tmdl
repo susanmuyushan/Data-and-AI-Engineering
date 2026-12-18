@@ -1,0 +1,183 @@
+table Patients
+	lineageTag: a1f2b5e7-83ff-4aad-bac0-fbaeab0d84cc
+	sourceLineageTag: [dbo].[Patients]
+
+	column Id
+		dataType: string
+		lineageTag: de606fc2-4211-4d23-bfe0-87a5b976fb1c
+		sourceLineageTag: Id
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIRTHDATE
+		dataType: string
+		lineageTag: 4f98b6fd-bc98-4c35-b6b7-0cc02439c127
+		sourceLineageTag: BIRTHDATE
+		summarizeBy: none
+		sourceColumn: BIRTHDATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEATHDATE
+		dataType: string
+		lineageTag: 353cee2f-1225-4cdf-b5b4-71086d6dee03
+		sourceLineageTag: DEATHDATE
+		summarizeBy: none
+		sourceColumn: DEATHDATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREFIX
+		dataType: string
+		lineageTag: c76208a4-5059-40bb-8494-7655520aebed
+		sourceLineageTag: PREFIX
+		summarizeBy: none
+		sourceColumn: PREFIX
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST
+		dataType: string
+		lineageTag: 1d537d97-7957-49b4-b306-4c8ac88b67e5
+		sourceLineageTag: FIRST
+		summarizeBy: none
+		sourceColumn: FIRST
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAST
+		dataType: string
+		lineageTag: 8702ec5a-4e9d-477a-8752-a25f967fac5e
+		sourceLineageTag: LAST
+		summarizeBy: none
+		sourceColumn: LAST
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAIDEN
+		dataType: string
+		lineageTag: 23c3f387-8b3f-4fdf-b439-675dbd087a6a
+		sourceLineageTag: MAIDEN
+		summarizeBy: none
+		sourceColumn: MAIDEN
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARITAL
+		dataType: string
+		lineageTag: 45cc9cf3-fc84-4e64-a4b8-d3000270aff6
+		sourceLineageTag: MARITAL
+		summarizeBy: none
+		sourceColumn: MARITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE
+		dataType: string
+		lineageTag: 9bf5eefe-a926-4c81-a357-91826a50588c
+		sourceLineageTag: RACE
+		summarizeBy: none
+		sourceColumn: RACE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETHNICITY
+		dataType: string
+		lineageTag: 2cd9acaf-7c36-4d56-883a-8815123158b7
+		sourceLineageTag: ETHNICITY
+		summarizeBy: none
+		sourceColumn: ETHNICITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER
+		dataType: string
+		lineageTag: c935c81f-08a4-4b93-bd9c-607e7da1f146
+		sourceLineageTag: GENDER
+		summarizeBy: none
+		sourceColumn: GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDRESS
+		dataType: string
+		lineageTag: 3f6f821e-3476-415b-9218-5543fd421494
+		sourceLineageTag: ADDRESS
+		summarizeBy: none
+		sourceColumn: ADDRESS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CITY
+		dataType: string
+		lineageTag: 54bd5984-267e-4194-98e5-6c4453487f18
+		sourceLineageTag: CITY
+		summarizeBy: none
+		sourceColumn: CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE
+		dataType: string
+		lineageTag: c43e9ea6-e6d5-40b1-a9cf-7ab698d45245
+		sourceLineageTag: STATE
+		summarizeBy: none
+		sourceColumn: STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COUNTY
+		dataType: string
+		lineageTag: 356f8fb8-eb2d-4088-9874-8cde6b39c9b9
+		sourceLineageTag: COUNTY
+		summarizeBy: none
+		sourceColumn: COUNTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP
+		dataType: string
+		lineageTag: 04c501c0-3cc8-48c8-b433-2ada8403f3d5
+		sourceLineageTag: ZIP
+		summarizeBy: none
+		sourceColumn: ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAT
+		dataType: string
+		lineageTag: aa65265d-a09f-4755-af69-9820d248f288
+		sourceLineageTag: LAT
+		summarizeBy: none
+		sourceColumn: LAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LON
+		dataType: string
+		lineageTag: bd65048e-50b6-4bbd-bb24-c4cdd2f56f38
+		sourceLineageTag: LON
+		summarizeBy: none
+		sourceColumn: LON
+
+		annotation SummarizationSetBy = Automatic
+
+	column AGE
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ef38745-0550-4d2b-aee7-3bb76f87ef0d
+		sourceLineageTag: AGE
+		summarizeBy: none
+		sourceColumn: AGE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Patients = entity
+		mode: directLake
+		source
+			entityName: Patients
+			schemaName: dbo
+			expressionSource: 'DirectLake - CCS_Gold'
+

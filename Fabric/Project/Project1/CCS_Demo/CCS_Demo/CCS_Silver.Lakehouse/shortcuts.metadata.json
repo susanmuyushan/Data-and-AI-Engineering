@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Lab_Reports",
+    "path": "/Files",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "5b227421-1034-4519-8249-9d8cf766447b",
+        "location": "https://yushanhierarchy.dfs.core.windows.net",
+        "subpath": "/fabricdemo"
+      }
+    }
+  }
+]

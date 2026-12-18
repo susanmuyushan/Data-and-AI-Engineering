@@ -1,0 +1,92 @@
+table Procedures
+	lineageTag: 64b36ae0-159f-406b-b039-b2dfdea40c0b
+	sourceLineageTag: [dbo].[Procedures]
+
+	column START
+		dataType: string
+		lineageTag: be45970a-0ccb-4c3c-be1f-fd2ab882f417
+		sourceLineageTag: START
+		summarizeBy: none
+		sourceColumn: START
+
+		annotation SummarizationSetBy = Automatic
+
+	column STOP
+		dataType: string
+		lineageTag: 8671012c-0b31-48ac-ad22-c8b45849a052
+		sourceLineageTag: STOP
+		summarizeBy: none
+		sourceColumn: STOP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT
+		dataType: string
+		lineageTag: 64f701c7-d31d-4974-a46e-70a184e2735d
+		sourceLineageTag: PATIENT
+		summarizeBy: none
+		sourceColumn: PATIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENCOUNTER
+		dataType: string
+		lineageTag: afc0271f-179b-4809-95c9-2f8b41cad327
+		sourceLineageTag: ENCOUNTER
+		summarizeBy: none
+		sourceColumn: ENCOUNTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE
+		dataType: string
+		lineageTag: 91552605-ecc4-4733-8658-f90149ac9fca
+		sourceLineageTag: CODE
+		summarizeBy: none
+		sourceColumn: CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: 4a48f1da-7bb0-4719-af79-25032286e063
+		sourceLineageTag: DESCRIPTION
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE_COST
+		dataType: string
+		lineageTag: 51110b24-9d24-4952-a6b6-1a2af0cc5bf7
+		sourceLineageTag: BASE_COST
+		summarizeBy: none
+		sourceColumn: BASE_COST
+
+		annotation SummarizationSetBy = Automatic
+
+	column REASONCODE
+		dataType: string
+		lineageTag: a8f20f9d-3537-4dce-8026-7cba40073e8e
+		sourceLineageTag: REASONCODE
+		summarizeBy: none
+		sourceColumn: REASONCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REASONDESCRIPTION
+		dataType: string
+		lineageTag: 84acbb99-bba0-4c0e-9eb5-0cfcdb597b8f
+		sourceLineageTag: REASONDESCRIPTION
+		summarizeBy: none
+		sourceColumn: REASONDESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Procedures = entity
+		mode: directLake
+		source
+			entityName: Procedures
+			schemaName: dbo
+			expressionSource: 'DirectLake - CCS_Gold'
+

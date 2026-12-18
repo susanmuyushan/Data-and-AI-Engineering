@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "92d518f5c89238cd8a3c",
+  "position": {
+    "x": 9.9301784328937153,
+    "y": 289.96121024049648,
+    "z": 1,
+    "height": 367.41660201706748,
+    "width": 548.145849495733,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Payers"
+                    }
+                  },
+                  "Property": "CITY"
+                }
+              },
+              "queryRef": "Payers.CITY",
+              "nativeQueryRef": "CITY1",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ListOfMeasures"
+                    }
+                  },
+                  "Property": "GrandTotal"
+                }
+              },
+              "queryRef": "ListOfMeasures.GrandTotal",
+              "nativeQueryRef": "GrandTotal"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ListOfMeasures"
+                  }
+                },
+                "Property": "GrandTotal"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "963446837b000efb4eef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ListOfMeasures"
+              }
+            },
+            "Property": "GrandTotal"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d72a4a6527fe71781223",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Payers"
+              }
+            },
+            "Property": "CITY"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

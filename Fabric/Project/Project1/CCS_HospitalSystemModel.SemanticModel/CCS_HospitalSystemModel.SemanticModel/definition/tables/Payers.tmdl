@@ -1,0 +1,74 @@
+table Payers
+	lineageTag: 0b52686b-5af2-497a-9f6e-788251584e32
+	sourceLineageTag: [dbo].[Payers]
+
+	column Id
+		dataType: string
+		lineageTag: 0390b3c1-7320-4924-a005-4c6fcc9335db
+		sourceLineageTag: Id
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAME
+		dataType: string
+		lineageTag: 324787fe-acd7-4ede-af68-a53a32b0473d
+		sourceLineageTag: NAME
+		summarizeBy: none
+		sourceColumn: NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDRESS
+		dataType: string
+		lineageTag: e524bd1c-5caa-4593-8f91-53fa3f52b81b
+		sourceLineageTag: ADDRESS
+		summarizeBy: none
+		sourceColumn: ADDRESS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CITY
+		dataType: string
+		lineageTag: b53aa1e7-1a98-4acf-879e-39c28bfd83ab
+		sourceLineageTag: CITY
+		summarizeBy: none
+		sourceColumn: CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE_HEADQUARTERED
+		dataType: string
+		lineageTag: 86356f59-12e2-42e6-b38f-eeb5ceb04569
+		sourceLineageTag: STATE_HEADQUARTERED
+		summarizeBy: none
+		sourceColumn: STATE_HEADQUARTERED
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP
+		dataType: string
+		lineageTag: 50345727-4cd5-4e08-9f19-0cb9b4f4fc96
+		sourceLineageTag: ZIP
+		summarizeBy: none
+		sourceColumn: ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PHONE
+		dataType: string
+		lineageTag: 93dae9ef-0855-4921-8eaa-6b528ed67752
+		sourceLineageTag: PHONE
+		summarizeBy: none
+		sourceColumn: PHONE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Payers = entity
+		mode: directLake
+		source
+			entityName: Payers
+			schemaName: dbo
+			expressionSource: 'DirectLake - CCS_Gold'
+

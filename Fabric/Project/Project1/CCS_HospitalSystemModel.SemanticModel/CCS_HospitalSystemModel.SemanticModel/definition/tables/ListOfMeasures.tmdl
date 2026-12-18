@@ -1,0 +1,29 @@
+table ListOfMeasures
+	lineageTag: 8bd4b452-7fac-4fbc-88e4-c4e5afb9975d
+
+	calculationGroup
+
+		calculationItem 'Calculation item' = SELECTEDMEASURE()
+
+	measure GrandTotal = sum(Encounter[TOTAL_CLAIM_COST])
+		formatString: 0
+		lineageTag: 38a48926-a588-4c11-bad5-094e82deaf6e
+
+	column 'Calculation group column'
+		dataType: string
+		lineageTag: 7c6185f3-aace-476b-895d-7ba633d77ae1
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: cd693a1b-64cf-40bb-a67b-a7dc5f08d725
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

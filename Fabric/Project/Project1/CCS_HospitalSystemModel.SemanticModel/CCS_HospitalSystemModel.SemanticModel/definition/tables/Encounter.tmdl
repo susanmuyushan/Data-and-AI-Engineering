@@ -1,0 +1,162 @@
+table Encounter
+	lineageTag: 811f538e-f241-49b0-9223-2db2fd0c2a6a
+	sourceLineageTag: [dbo].[Encounter]
+
+	column Id
+		dataType: string
+		lineageTag: 2f5b6f55-fbd1-4f0c-a207-5b238308fb1f
+		sourceLineageTag: Id
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column START
+		dataType: string
+		lineageTag: 4ccd7100-8e4a-46fc-95d8-fc596c9fdf14
+		sourceLineageTag: START
+		summarizeBy: none
+		sourceColumn: START
+
+		annotation SummarizationSetBy = Automatic
+
+	column STOP
+		dataType: string
+		lineageTag: 40a1cde1-fd10-4922-96c8-0512aeffad89
+		sourceLineageTag: STOP
+		summarizeBy: none
+		sourceColumn: STOP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT
+		dataType: string
+		lineageTag: 287cf154-6d8f-457b-891a-5191c8ba60fc
+		sourceLineageTag: PATIENT
+		summarizeBy: none
+		sourceColumn: PATIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORGANIZATION
+		dataType: string
+		lineageTag: 38ec6616-4758-4af6-a40a-ff492127933f
+		sourceLineageTag: ORGANIZATION
+		summarizeBy: none
+		sourceColumn: ORGANIZATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAYER
+		dataType: string
+		lineageTag: 7089b523-390c-4485-a23b-f36960679025
+		sourceLineageTag: PAYER
+		summarizeBy: none
+		sourceColumn: PAYER
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENCOUNTERCLASS
+		dataType: string
+		lineageTag: abe7ae40-99a4-45fe-94ee-5c422a5cf3c1
+		sourceLineageTag: ENCOUNTERCLASS
+		summarizeBy: none
+		sourceColumn: ENCOUNTERCLASS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE
+		dataType: string
+		lineageTag: a355d416-9715-4a4e-9a4e-1fd7da7cb89f
+		sourceLineageTag: CODE
+		summarizeBy: none
+		sourceColumn: CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: e1b9745a-41cc-442d-9f62-140b0b998c16
+		sourceLineageTag: DESCRIPTION
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE_ENCOUNTER_COST
+		dataType: string
+		lineageTag: 5011e399-63ba-452f-9832-c854771430f6
+		sourceLineageTag: BASE_ENCOUNTER_COST
+		summarizeBy: none
+		sourceColumn: BASE_ENCOUNTER_COST
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_CLAIM_COST
+		dataType: int64
+		formatString: #,0.00
+		lineageTag: 6317ea6e-571d-47b1-bf29-92f87f47a748
+		sourceLineageTag: TOTAL_CLAIM_COST
+		summarizeBy: sum
+		sourceColumn: TOTAL_CLAIM_COST
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAYER_COVERAGE
+		dataType: string
+		lineageTag: 11a91495-347e-4086-b304-4a18785b97b2
+		sourceLineageTag: PAYER_COVERAGE
+		summarizeBy: none
+		sourceColumn: PAYER_COVERAGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REASONCODE
+		dataType: string
+		lineageTag: 940855c7-2957-4f95-be37-1c8de9bcf79b
+		sourceLineageTag: REASONCODE
+		summarizeBy: none
+		sourceColumn: REASONCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REASONDESCRIPTION
+		dataType: string
+		lineageTag: f999b780-cf30-44ff-9ba3-f7a1d2f9be34
+		sourceLineageTag: REASONDESCRIPTION
+		summarizeBy: none
+		sourceColumn: REASONDESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column Admitted_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f44ac0b-ec82-4247-9267-5fb763f2be03
+		sourceLineageTag: Admitted_days
+		summarizeBy: sum
+		sourceColumn: Admitted_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_ENCOUNTER_FLAG
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f780cc0-fc23-4a80-8af6-8c6ebb11b2fb
+		sourceLineageTag: FIRST_ENCOUNTER_FLAG
+		summarizeBy: sum
+		sourceColumn: FIRST_ENCOUNTER_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Encounter = entity
+		mode: directLake
+		source
+			entityName: Encounter
+			schemaName: dbo
+			expressionSource: 'DirectLake - CCS_Gold'
+
