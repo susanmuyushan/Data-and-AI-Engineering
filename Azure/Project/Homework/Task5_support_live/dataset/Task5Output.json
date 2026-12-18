@@ -1,0 +1,60 @@
+{
+    "name": "Task5Output",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "SalesOrderId",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "OrderDate",
+                "type": "date"
+            },
+            {
+                "name": "CustomerId",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "CustomerName",
+                "type": "varchar"
+            },
+            {
+                "name": "Product",
+                "type": "varchar"
+            },
+            {
+                "name": "Quantity",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "UnitPrice",
+                "type": "decimal",
+                "precision": 10,
+                "scale": 2
+            },
+            {
+                "name": "SourceSystem",
+                "type": "varchar"
+            },
+            {
+                "name": "IngestedAt",
+                "type": "datetime2",
+                "scale": 7
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "SalesIngested"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Onprem_Incremental_Load",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "FileServer",
+        "typeProperties": {
+            "host": "C:\\Users\\che95\\Desktop\\PCS\\HW1\\Incremental_Load",
+            "userId": "desktop-0011q3g\\che95",
+            "encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIxNzE4ODFhYi1mYzgwLTQ5ZGUtYmQ2NC02Y2YzYTFjZGFjYWYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+        },
+        "connectVia": {
+            "referenceName": "integrationRuntime1",
+            "type": "IntegrationRuntimeReference"
+        }
+    }
+}

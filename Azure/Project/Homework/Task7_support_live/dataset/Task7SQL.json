@@ -1,0 +1,52 @@
+{
+    "name": "Task7SQL",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "source_system",
+                "type": "varchar"
+            },
+            {
+                "name": "change_id",
+                "type": "varchar"
+            },
+            {
+                "name": "operation",
+                "type": "char"
+            },
+            {
+                "name": "customer_id",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "customer_name",
+                "type": "varchar"
+            },
+            {
+                "name": "city",
+                "type": "varchar"
+            },
+            {
+                "name": "phone",
+                "type": "varchar"
+            },
+            {
+                "name": "last_modified_utc",
+                "type": "datetime2",
+                "scale": 7
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "CustomerChangeStage"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

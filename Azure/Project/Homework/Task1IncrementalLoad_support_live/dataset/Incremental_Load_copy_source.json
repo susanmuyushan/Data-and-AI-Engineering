@@ -1,0 +1,68 @@
+{
+    "name": "Incremental_Load_copy_source",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "Incremental_Load_copy_source",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "Filename": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "FileServerLocation",
+                "fileName": {
+                    "value": "@dataset().Filename",
+                    "type": "Expression"
+                }
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": [
+            {
+                "name": "OrderID",
+                "type": "String"
+            },
+            {
+                "name": "CustomerID",
+                "type": "String"
+            },
+            {
+                "name": "OrderDate",
+                "type": "String"
+            },
+            {
+                "name": "OrderStatus",
+                "type": "String"
+            },
+            {
+                "name": "PaymentMethod",
+                "type": "String"
+            },
+            {
+                "name": "SalesChannel",
+                "type": "String"
+            },
+            {
+                "name": "ShipCity",
+                "type": "String"
+            },
+            {
+                "name": "OrderAmount",
+                "type": "String"
+            },
+            {
+                "name": "LastUpdated",
+                "type": "String"
+            }
+        ]
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

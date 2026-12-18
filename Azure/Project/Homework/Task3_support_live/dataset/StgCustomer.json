@@ -1,0 +1,31 @@
+{
+    "name": "StgCustomer",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "CustomerID",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "Name",
+                "type": "varchar"
+            },
+            {
+                "name": "City",
+                "type": "varchar"
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "StgCustomer"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

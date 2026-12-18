@@ -1,0 +1,49 @@
+{
+    "name": "DimCustomer",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "CustomerKey",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "CustomerID",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "Name",
+                "type": "varchar"
+            },
+            {
+                "name": "City",
+                "type": "varchar"
+            },
+            {
+                "name": "StartDate",
+                "type": "date"
+            },
+            {
+                "name": "EndDate",
+                "type": "date"
+            },
+            {
+                "name": "IsCurrent",
+                "type": "int",
+                "precision": 10
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "DimCustomer"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

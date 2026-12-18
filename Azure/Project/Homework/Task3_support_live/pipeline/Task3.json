@@ -1,0 +1,282 @@
+{
+    "name": "Task3",
+    "properties": {
+        "activities": [
+            {
+                "name": "New Customer Data",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "DelimitedTextSource",
+                        "storeSettings": {
+                            "type": "AzureBlobStorageReadSettings",
+                            "recursive": true,
+                            "enablePartitionDiscovery": false
+                        },
+                        "formatSettings": {
+                            "type": "DelimitedTextReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "AzureSqlSink",
+                        "writeBehavior": "insert",
+                        "sqlWriterUseTableLock": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CustomerID",
+                                    "type": "String",
+                                    "physicalType": "String"
+                                },
+                                "sink": {
+                                    "name": "CustomerID",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Name",
+                                    "type": "String",
+                                    "physicalType": "String"
+                                },
+                                "sink": {
+                                    "name": "Name",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "City",
+                                    "type": "String",
+                                    "physicalType": "String"
+                                },
+                                "sink": {
+                                    "name": "City",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Taskin3NewCustomer",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "StgCustomer",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Lookup StgCustomer",
+                "type": "Lookup",
+                "dependsOn": [
+                    {
+                        "activity": "New Customer Data",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "queryTimeout": "02:00:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Comaprsion",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": false
+                }
+            },
+            {
+                "name": "ForEach Customer",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Lookup StgCustomer",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Lookup StgCustomer').output.value",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "Lookup Current DimCustomer",
+                            "type": "Lookup",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "AzureSqlSource",
+                                    "sqlReaderQuery": {
+                                        "value": "@concat(\n'SELECT CASE\n    WHEN NOT EXISTS (\n        SELECT 1\n        FROM dbo.DimCustomer\n        WHERE CustomerID = ', string(item().CustomerID), '\n        AND IsCurrent = 1\n    )\n    THEN ''New''\n\n    WHEN EXISTS (\n        SELECT 1\n        FROM dbo.DimCustomer\n        WHERE CustomerID = ', string(item().CustomerID), '\n        AND IsCurrent = 1\n        AND City <> ''', item().City, '''\n    )\n    THEN ''Changed''\n\n    ELSE ''Same''\nEND AS ChangeType'\n)",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "02:00:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "DimCustomer",
+                                    "type": "DatasetReference"
+                                },
+                                "firstRowOnly": true
+                            }
+                        },
+                        {
+                            "name": "Switch1",
+                            "type": "Switch",
+                            "dependsOn": [
+                                {
+                                    "activity": "Lookup Current DimCustomer",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "userProperties": [],
+                            "typeProperties": {
+                                "on": {
+                                    "value": "@activity('Lookup Current DimCustomer').output.firstRow.ChangeType",
+                                    "type": "Expression"
+                                },
+                                "cases": [
+                                    {
+                                        "value": "New",
+                                        "activities": [
+                                            {
+                                                "name": "Insert New Customer",
+                                                "type": "Script",
+                                                "dependsOn": [],
+                                                "policy": {
+                                                    "timeout": "0.12:00:00",
+                                                    "retry": 0,
+                                                    "retryIntervalInSeconds": 30,
+                                                    "secureOutput": false,
+                                                    "secureInput": false
+                                                },
+                                                "userProperties": [],
+                                                "linkedServiceName": {
+                                                    "referenceName": "yushanadfdb",
+                                                    "type": "LinkedServiceReference"
+                                                },
+                                                "typeProperties": {
+                                                    "scripts": [
+                                                        {
+                                                            "type": "NonQuery",
+                                                            "text": {
+                                                                "value": "@concat(\n'INSERT INTO dbo.DimCustomer\n(CustomerID, Name, City, StartDate, EndDate, IsCurrent)\nVALUES (',\nstring(item().CustomerID),\n', ''',\nitem().Name,\n''', ''',\nitem().City,\n''', CAST(GETDATE() AS DATE), NULL, 1)'\n)",
+                                                                "type": "Expression"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "scriptBlockExecutionTimeout": "02:00:00"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "value": "Changed",
+                                        "activities": [
+                                            {
+                                                "name": "Update Old and Insert New",
+                                                "type": "Script",
+                                                "dependsOn": [],
+                                                "policy": {
+                                                    "timeout": "0.12:00:00",
+                                                    "retry": 0,
+                                                    "retryIntervalInSeconds": 30,
+                                                    "secureOutput": false,
+                                                    "secureInput": false
+                                                },
+                                                "userProperties": [],
+                                                "linkedServiceName": {
+                                                    "referenceName": "yushanadfdb",
+                                                    "type": "LinkedServiceReference"
+                                                },
+                                                "typeProperties": {
+                                                    "scripts": [
+                                                        {
+                                                            "type": "NonQuery",
+                                                            "text": {
+                                                                "value": "@concat(\n'UPDATE dbo.DimCustomer\n SET EndDate = CAST(GETDATE() AS DATE),\n     IsCurrent = 0\n WHERE CustomerID = ',\nstring(item().CustomerID),\n' AND IsCurrent = 1;\n\nINSERT INTO dbo.DimCustomer\n(CustomerID, Name, City, StartDate, EndDate, IsCurrent)\nVALUES (',\nstring(item().CustomerID),\n', ''',\nitem().Name,\n''', ''',\nitem().City,\n''', CAST(GETDATE() AS DATE), NULL, 1);'\n)",
+                                                                "type": "Expression"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "scriptBlockExecutionTimeout": "02:00:00"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "defaultActivities": [
+                                    {
+                                        "name": "No Change",
+                                        "type": "Wait",
+                                        "dependsOn": [],
+                                        "userProperties": [],
+                                        "typeProperties": {
+                                            "waitTimeInSeconds": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-08-10T07:14:12Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

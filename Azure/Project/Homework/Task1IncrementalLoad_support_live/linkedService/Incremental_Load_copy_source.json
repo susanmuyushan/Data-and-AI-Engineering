@@ -1,0 +1,17 @@
+{
+    "name": "Incremental_Load_copy_source",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "FileServer",
+        "typeProperties": {
+            "host": "C:\\Users\\che95\\Desktop\\PCS\\HW1\\Incremental_Load",
+            "userId": "desktop-0011q3g\\che95",
+            "encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI5NmY4YTFiOC00YjcyLTQ1ZTUtODg4OS1kNTUxZmY3YzZiYzMiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+        },
+        "connectVia": {
+            "referenceName": "integrationRuntime1",
+            "type": "IntegrationRuntimeReference"
+        }
+    }
+}

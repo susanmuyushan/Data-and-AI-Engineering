@@ -1,0 +1,20 @@
+{
+    "name": "InitialLoadConfigjson",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "AzureDataLakeStorage1",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Json",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": "InitialLoadConfig.json",
+                "folderPath": "task1InitialLoad",
+                "fileSystem": "hw1"
+            }
+        },
+        "schema": {}
+    }
+}

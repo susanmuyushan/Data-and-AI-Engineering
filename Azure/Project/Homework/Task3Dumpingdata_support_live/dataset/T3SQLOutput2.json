@@ -1,0 +1,49 @@
+{
+    "name": "T3SQLOutput2",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "T2SQl",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "OrderID",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "CustomerName",
+                "type": "varchar"
+            },
+            {
+                "name": "ProductName",
+                "type": "varchar"
+            },
+            {
+                "name": "OrderDate",
+                "type": "date"
+            },
+            {
+                "name": "Quantity",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "Amount",
+                "type": "decimal",
+                "precision": 10,
+                "scale": 2
+            },
+            {
+                "name": "OrderStatus",
+                "type": "varchar"
+            }
+        ],
+        "typeProperties": {
+            "schema": "HW1",
+            "table": "Orders3Current"
+        }
+    }
+}

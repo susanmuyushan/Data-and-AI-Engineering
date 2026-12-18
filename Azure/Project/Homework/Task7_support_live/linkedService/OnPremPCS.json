@@ -1,0 +1,17 @@
+{
+    "name": "OnPremPCS",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "FileServer",
+        "typeProperties": {
+            "host": "C:\\Users\\che95\\Desktop\\PCS",
+            "userId": "desktop-0011q3g\\che95",
+            "encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI3OGJkMTA5NS1hYjhjLTRlMTktOWJmOS1mOTNhMjBjMjRlNTYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+        },
+        "connectVia": {
+            "referenceName": "integrationRuntime1",
+            "type": "IntegrationRuntimeReference"
+        }
+    }
+}

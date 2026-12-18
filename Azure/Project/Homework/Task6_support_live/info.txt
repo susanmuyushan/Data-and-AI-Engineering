@@ -1,0 +1,6 @@
+selected resource name:		Task6
+selected resource type:		pipeline
+factory name:			YushanMuADF
+factory location:		eastus
+subscription id:		81a6d7c4-ebd5-4350-b486-f39ff37e656d
+time of download (UTC):		Mon, 24 Aug 2026 14:32:56 GMT

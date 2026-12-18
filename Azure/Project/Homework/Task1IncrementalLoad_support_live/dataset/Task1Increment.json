@@ -1,0 +1,59 @@
+{
+    "name": "Task1Increment",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "Onprem_Incremental_Load",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "FileServerLocation"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": [
+            {
+                "name": "OrderID",
+                "type": "String"
+            },
+            {
+                "name": "CustomerID",
+                "type": "String"
+            },
+            {
+                "name": "OrderDate",
+                "type": "String"
+            },
+            {
+                "name": "OrderStatus",
+                "type": "String"
+            },
+            {
+                "name": "PaymentMethod",
+                "type": "String"
+            },
+            {
+                "name": "SalesChannel",
+                "type": "String"
+            },
+            {
+                "name": "ShipCity",
+                "type": "String"
+            },
+            {
+                "name": "OrderAmount",
+                "type": "String"
+            },
+            {
+                "name": "LastUpdated",
+                "type": "String"
+            }
+        ]
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,30 @@
+{
+    "name": "T2SQL",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "T2SQl",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "TargetTable": {
+                "type": "string"
+            },
+            "TargetSchema": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": {
+                "value": "@dataset().TargetSchema",
+                "type": "Expression"
+            },
+            "table": {
+                "value": "@dataset().TargetTable",
+                "type": "Expression"
+            }
+        }
+    }
+}
