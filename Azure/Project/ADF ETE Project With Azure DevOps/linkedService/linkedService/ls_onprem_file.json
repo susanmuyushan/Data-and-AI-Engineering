@@ -1,0 +1,16 @@
+{
+  "name": "ls_onprem_file",
+  "type": "Microsoft.DataFactory/factories/linkedservices",
+  "properties": {
+    "annotations": [],
+    "type": "FileServer",
+    "typeProperties": {
+      "host": "<LOCAL_FILE_PATH>",
+      "userId": "<DOMAIN\\USERNAME>"
+    },
+    "connectVia": {
+      "referenceName": "integrationRuntime1",
+      "type": "IntegrationRuntimeReference"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+	"name": "integrationRuntime1",
+	"properties": {
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/81a6d7c4-ebd5-4350-b486-f39ff37e656d/resourcegroups/Yushan/providers/Microsoft.DataFactory/factories/YushanMuADF/integrationruntimes/integrationRuntime1",
+				"authorizationType": "Rbac"
+			}
+		}
+	}
+}
