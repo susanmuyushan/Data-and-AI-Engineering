@@ -1,0 +1,45 @@
+{
+    "name": "Lookup_partenerRev",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "FiscalMonthName",
+                "type": "varchar"
+            },
+            {
+                "name": "SubscriptionId",
+                "type": "varchar"
+            },
+            {
+                "name": "TenantId",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "TenantName",
+                "type": "varchar"
+            },
+            {
+                "name": "BilledRev",
+                "type": "decimal",
+                "precision": 10,
+                "scale": 2
+            },
+            {
+                "name": "RefreshDate",
+                "type": "date"
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "PartnerRevenueDetails"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

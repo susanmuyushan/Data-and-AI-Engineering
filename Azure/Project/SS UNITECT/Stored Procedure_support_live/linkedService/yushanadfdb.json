@@ -1,0 +1,16 @@
+{
+    "name": "AzureSqlDatabase_LinkedService",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+            "server": "<AZURE_SQL_SERVER>",
+            "database": "<DATABASE_NAME>",
+            "encrypt": "mandatory",
+            "trustServerCertificate": false,
+            "authenticationType": "SQL",
+            "userName": "<SQL_USERNAME>"
+        }
+    }
+}

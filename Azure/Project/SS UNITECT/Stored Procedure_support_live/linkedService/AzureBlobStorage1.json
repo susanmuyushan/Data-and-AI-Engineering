@@ -1,0 +1,11 @@
+{
+    "name": "AzureBlobStorage_LinkedService",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "AzureBlobStorage",
+        "typeProperties": {
+            "connectionString": "DefaultEndpointsProtocol=https;AccountName=<STORAGE_ACCOUNT_NAME>;EndpointSuffix=core.windows.net;"
+        }
+    }
+}

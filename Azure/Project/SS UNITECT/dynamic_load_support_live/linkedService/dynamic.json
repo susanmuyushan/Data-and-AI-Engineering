@@ -1,0 +1,27 @@
+{
+    "name": "dynamic",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "parameters": {
+            "Username": {
+                "type": "string",
+                "defaultValue": "<YOUR_SQL_USERNAME>"
+            },
+            "Password": {
+                "type": "string",
+                "defaultValue": "<YOUR_SQL_PASSWORD>"
+            }
+        },
+        "annotations": [],
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+            "server": "<YOUR_SERVER>.database.windows.net",
+            "database": "<YOUR_DATABASE>",
+            "encrypt": "mandatory",
+            "trustServerCertificate": false,
+            "authenticationType": "SQL",
+            "userName": "@{linkedService().Username}",
+            "password": "@{linkedService().Password}"
+        }
+    }
+}

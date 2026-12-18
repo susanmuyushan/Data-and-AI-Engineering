@@ -1,0 +1,55 @@
+{
+    "name": "dynamic_employees",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "dynamic",
+            "type": "LinkedServiceReference",
+            "parameters": {
+                "Username": {
+                    "value": "@dataset().Username",
+                    "type": "Expression"
+                },
+                "Password": {
+                    "value": "@dataset().Password",
+                    "type": "Expression"
+                }
+            }
+        },
+        "parameters": {
+            "TableName": {
+                "type": "string"
+            },
+            "Username": {
+                "type": "string"
+            },
+            "Password": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "ID",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "Name",
+                "type": "varchar"
+            },
+            {
+                "name": "Department",
+                "type": "varchar"
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": {
+                "value": "@dataset().TableName",
+                "type": "Expression"
+            }
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

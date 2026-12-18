@@ -1,0 +1,98 @@
+{
+    "name": "pipeline depend",
+    "properties": {
+        "activities": [
+            {
+                "name": "If Condition1",
+                "type": "IfCondition",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "True",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "If Condition2",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "If Condition1",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "True",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "If Condition3",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "If Condition1",
+                        "dependencyConditions": [
+                            "Failed"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "True",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "If Condition4",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "If Condition1",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "True",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "If Condition5",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "If Condition3",
+                        "dependencyConditions": [
+                            "Skipped"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "True",
+                        "type": "Expression"
+                    }
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-08-09T22:08:19Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

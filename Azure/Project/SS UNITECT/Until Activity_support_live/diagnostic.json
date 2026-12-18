@@ -1,0 +1,23 @@
+{
+    "now": "2026-08-22T00:04:37.361Z",
+    "perfNow": 247809.10000002384,
+    "diagnosticCorrelation": "3f9d6bd1-57c8-40db-8a56-de0dd34ea77c",
+    "source": "DownloadSupportFiles",
+    "environment": {
+        "productName": "adf",
+        "buildVersion": "1.0.073126.3",
+        "environmentType": 3,
+        "resourceName": "YushanYoutubeADF",
+        "resourceRegion": "eastus",
+        "resourceGroup": "Yushan",
+        "subscriptionId": "81a6d7c4-ebd5-4350-b486-f39ff37e656d",
+        "sessionId": "FtFWNQjZ2onRIYjr2jsk74",
+        "operationId": "",
+        "gitType": "live",
+        "loggingKey": "07233fec-d231-4a4a-b6e2-f0f9175c2bd9"
+    },
+    "additionalInfo": {
+        "selectedResource": "Until Activity",
+        "selectedResourceType": "pipeline"
+    }
+}

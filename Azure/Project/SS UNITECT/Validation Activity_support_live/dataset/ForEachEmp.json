@@ -1,0 +1,17 @@
+{
+    "name": "ForEachEmp",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "yushanadfdb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "ForEachEmp"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

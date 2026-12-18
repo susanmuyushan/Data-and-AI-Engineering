@@ -1,0 +1,16 @@
+{
+    "name": "yushanadfdb",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "annotations": [],
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+            "server": "<YOUR_SERVER>.database.windows.net",
+            "database": "<YOUR_DATABASE>",
+            "encrypt": "mandatory",
+            "trustServerCertificate": false,
+            "authenticationType": "SQL",
+            "userName": "<YOUR_SQL_USERNAME>"
+        }
+    }
+}

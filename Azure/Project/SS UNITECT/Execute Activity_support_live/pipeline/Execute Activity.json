@@ -1,0 +1,26 @@
+{
+    "name": "Execute Activity",
+    "properties": {
+        "activities": [
+            {
+                "name": "Execute Pipeline",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "Wait Activity",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-08-10T02:49:08Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

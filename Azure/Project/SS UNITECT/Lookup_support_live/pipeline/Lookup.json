@@ -1,0 +1,209 @@
+{
+    "name": "Lookup",
+    "properties": {
+        "activities": [
+            {
+                "name": "GetRefreshDate",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "queryTimeout": "02:00:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Lookup_partenerRev",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "Set Refresh Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "GetRefreshDate",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "Last Refresh Date",
+                    "value": {
+                        "value": "@activity('GetRefreshDate').output.firstRow.RefreshDate",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "checking refresh date",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "Set Refresh Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@greater(\r\n    variables('Last refresh date'),\r\n    formatdatetime(startofmonth(utcNow()), 'yyyy-MM-ddT00:00:00')\r\n)",
+                        "type": "Expression"
+                    },
+                    "ifTrueActivities": [
+                        {
+                            "name": "Copy data1",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "AzureSqlSource",
+                                    "queryTimeout": "02:00:00",
+                                    "partitionOption": "None"
+                                },
+                                "sink": {
+                                    "type": "AzureSqlSink",
+                                    "writeBehavior": "insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "FiscalMonthName",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            },
+                                            "sink": {
+                                                "name": "FiscalMonthName",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "SubscriptionId",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            },
+                                            "sink": {
+                                                "name": "SubscriptionId",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TenantId",
+                                                "type": "Int32",
+                                                "physicalType": "int"
+                                            },
+                                            "sink": {
+                                                "name": "TenantId",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TenantName",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            },
+                                            "sink": {
+                                                "name": "TenantName",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "BilledRev",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 2,
+                                                "precision": 10
+                                            },
+                                            "sink": {
+                                                "name": "BilledRev",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 2,
+                                                "precision": 18
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "RefreshDate",
+                                                "type": "Date",
+                                                "physicalType": "date"
+                                            },
+                                            "sink": {
+                                                "name": "RefreshDate",
+                                                "type": "Date",
+                                                "physicalType": "date"
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "Lookup_partenerRev",
+                                    "type": "DatasetReference"
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "PartnerRev_product",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "variables": {
+            "Last Refresh Date": {
+                "type": "String"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-08-09T21:53:06Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

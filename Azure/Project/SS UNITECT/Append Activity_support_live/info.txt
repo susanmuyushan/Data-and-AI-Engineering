@@ -1,0 +1,6 @@
+selected resource name:		Append Activity
+selected resource type:		pipeline
+factory name:			YushanYoutubeADF
+factory location:		eastus
+subscription id:		81a6d7c4-ebd5-4350-b486-f39ff37e656d
+time of download (UTC):		Sat, 22 Aug 2026 00:03:11 GMT

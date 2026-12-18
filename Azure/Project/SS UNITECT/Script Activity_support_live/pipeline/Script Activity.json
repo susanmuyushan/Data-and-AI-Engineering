@@ -1,0 +1,69 @@
+{
+    "name": "Script Activity",
+    "properties": {
+        "activities": [
+            {
+                "name": "Drop Table",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "yushanadfdb",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "NonQuery",
+                            "text": "IF EXISTS (\n    SELECT *\n    FROM sys.objects\n    WHERE object_id = OBJECT_ID(N'[dbo].[FailPipeline_details]')\n      AND type IN (N'U')\n)\nDROP TABLE [dbo].[FailPipeline_details]"
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            },
+            {
+                "name": "create table",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "Drop Table",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "yushanadfdb",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "NonQuery",
+                            "text": "CREATE TABLE [dbo].[FailPipeline_details](\n    [ErrorCode] [nvarchar](50) NULL,\n    [ErrorDes] [nvarchar](500) NULL,\n    [Pipeline] [nvarchar](50) NULL,\n    [Faileddatetime] [datetime] NULL\n) ON [PRIMARY]"
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-08-10T02:52:42Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}
