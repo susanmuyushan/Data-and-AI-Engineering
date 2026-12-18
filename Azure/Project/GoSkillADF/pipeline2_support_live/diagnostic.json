@@ -1,0 +1,23 @@
+{
+    "now": "2026-08-24T14:33:11.207Z",
+    "perfNow": 37941,
+    "diagnosticCorrelation": "b7ce349b-2b4b-4383-a635-dc783b08bf16",
+    "source": "DownloadSupportFiles",
+    "environment": {
+        "productName": "adf",
+        "buildVersion": "1.0.073126.3",
+        "environmentType": 3,
+        "resourceName": "YushanMuADF",
+        "resourceRegion": "eastus",
+        "resourceGroup": "Yushan",
+        "subscriptionId": "81a6d7c4-ebd5-4350-b486-f39ff37e656d",
+        "sessionId": "hNaidkbM1nqPbxVk4J2UMZ",
+        "operationId": "",
+        "gitType": "live",
+        "loggingKey": "b4c1225a-60a6-4e21-bc9d-5026e43bedc8"
+    },
+    "additionalInfo": {
+        "selectedResource": "pipeline2",
+        "selectedResourceType": "pipeline"
+    }
+}
